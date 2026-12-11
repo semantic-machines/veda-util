@@ -1,4 +1,5 @@
 import { MAX_DEPTH, toId } from '../ports.js';
+import { firstValue } from './values.js';
 
 const HAS_CHIEF = 'v-s:hasChief';
 const HAS_FIELD_CHIEF = 'v-s:hasFieldChief';
@@ -87,6 +88,20 @@ export async function getChiefDetails(node, options = {}) {
 
 /** Backwards-compatible name used by the legacy ontology. */
 export const getDirectChiefs = getChiefDetails;
+
+/**
+ * Employee of an appointment (`v-s:employee`).
+ * @param {import('../ports.js').NodePort} node
+ * @param {{load?: boolean}} [options]
+ * @returns {Promise<import('../ports.js').NodePort|undefined>}
+ */
+export async function getAppointmentEmployee(node, options = {}) {
+  await ensureLoaded(node, options);
+  const employee = firstValue(node.links('v-s:employee'));
+  if (!employee) return undefined;
+  await ensureLoaded(employee, options);
+  return employee;
+}
 
 async function isOrganization(node, options) {
   await ensureLoaded(node, options);

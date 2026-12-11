@@ -1,7 +1,8 @@
 # veda-util
 
-Доменные вычисления над моделями `veda-client`: иерархия подразделений и
-иерархия классов. Zero-dependency, ESM, Node 18+.
+Доменные вычисления над моделями `veda-client` и общие value/date-примитивы:
+иерархия подразделений, иерархия классов, значения модели и локальные даты.
+Zero-dependency, ESM, Node 18+.
 
 ## Использование
 
@@ -30,6 +31,15 @@ const org = await getOrganization(appointment);     // Model | undefined
 | `getChiefDetails(model, opts?)` | `Model[]` |
 | `getDirectChiefs` | алиас `getChiefDetails` |
 | `getOrganization(model, opts?)` | `Model \| undefined` |
+| `getAppointmentEmployee(model, opts?)` | `Model \| undefined` |
+| `firstValue(values)` | первый элемент массива или сам scalar |
+| `uniqueById(items)` | уникальные объекты по `id` |
+| `toBoolean(value)` | `boolean` |
+| `toDate(value)` | `Date \| null` |
+| `startOfLocalDay(date)` | `Date` |
+| `endOfLocalDay(date?)` | `Date` |
+| `toDateInputValue(date)` | `YYYY-MM-DD` |
+| `parseDateInputValue(value)` | `Date \| null` |
 | `isSubUnitOf(model, unit, opts?)` | `boolean` |
 | `getSuperClasses(classModel, opts?)` | `Model[]` |
 | `isSubClassOf(classModel, superClass, opts?)` | `boolean` |

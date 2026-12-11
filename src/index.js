@@ -7,6 +7,14 @@
 import { fromModel } from './adapters/model.js';
 import * as org from './core/org.js';
 import * as classes from './core/classes.js';
+export { firstValue, uniqueById, toBoolean } from './core/values.js';
+export {
+  toDate,
+  startOfLocalDay,
+  endOfLocalDay,
+  toDateInputValue,
+  parseDateInputValue,
+} from './core/date.js';
 
 
 const unwrap = (port) => (port ? (port.ref ?? port) : undefined);
@@ -55,6 +63,14 @@ export const getDirectChiefs = getChiefDetails;
  */
 export async function getOrganization(model, options) {
   return unwrap(await org.getOrganization(fromModel(model), options));
+}
+
+/**
+ * @param {*} model
+ * @param {{load?: boolean}} [options]
+ */
+export async function getAppointmentEmployee(model, options) {
+  return unwrap(await org.getAppointmentEmployee(fromModel(model), options));
 }
 
 /**

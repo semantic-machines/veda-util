@@ -49,6 +49,27 @@ export declare function getOrganization(
   options?: DomainOptions,
 ): Promise<ModelLike | undefined>;
 
+export declare function getAppointmentEmployee(
+  model: ModelLike,
+  options?: DomainOptions,
+): Promise<ModelLike | undefined>;
+
+export declare function firstValue<T>(values: T[] | T): T | undefined;
+
+export declare function uniqueById<T extends { id: string }>(items: T[]): T[];
+
+export declare function toBoolean(value: unknown): boolean;
+
+export declare function toDate(value: unknown): Date | null;
+
+export declare function startOfLocalDay(date: Date): Date;
+
+export declare function endOfLocalDay(date?: Date): Date;
+
+export declare function toDateInputValue(date: unknown): string;
+
+export declare function parseDateInputValue(value: unknown): Date | null;
+
 export declare function isSubUnitOf(
   model: ModelLike,
   unit: string | ModelLike,
